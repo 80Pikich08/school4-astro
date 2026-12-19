@@ -7,12 +7,12 @@
 
 [[redirects]]
   from = "/api/news"
-  to = "/.netlify/functions/news?view=list"
+  to = "/.netlify/functions/news"
   status = 200
   force = true
 
 [[redirects]]
   from = "/api/news/:id"
-  to = "/.netlify/functions/news?id=:id"
+  to = "/.netlify/functions/news/:id"
   status = 200
   force = true

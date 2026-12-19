@@ -10,10 +10,29 @@ export default function handleNews(request) {
         );
     }
 
-    const articleId = new URL(request.url).searchParams.get("id");
+    const { pathname } = new URL(request.url);
+    const route = pathname.match(
+        /^\/(?:api\/news|\.netlify\/functions\/news)(?:\/([^/]+))?\/?$/,
+    );
 
-    if (articleId === null) {
+    if (!route) {
+        return Response.json({ error: "Маршрут не найден" }, { status: 404 });
+    }
+
+    const [, encodedId] = route;
+
+    if (encodedId === undefined) {
         return Response.json(summaries);
+    }
+
+    let articleId;
+    try {
+        articleId = decodeURIComponent(encodedId);
+    } catch {
+        return Response.json(
+            { error: "Некорректный ID новости" },
+            { status: 400 },
+        );
     }
 
     const article = news.find((entry) => entry.id === articleId);
