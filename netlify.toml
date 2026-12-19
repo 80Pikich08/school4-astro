@@ -4,3 +4,15 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/api/news"
+  to = "/.netlify/functions/news?view=list"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/news/:id"
+  to = "/.netlify/functions/news?id=:id"
+  status = 200
+  force = true
